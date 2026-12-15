@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>우리 학교 분실물 센터</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="site">
+    <header class="site-header">
+      <div class="identity">
+        <span class="icon icon-box brand-icon" aria-hidden="true"></span>
+        <div class="brand-copy">
+          <h1>우리 학교 분실물 센터</h1>
+          <p>학교의 분실물과 습득물을 등록하고 검색해 보세요.</p>
+        </div>
+      </div>
+      <nav class="navigation" aria-label="주 메뉴">
+        <a href="#home" aria-current="page">홈</a>
+        <a href="#register">등록</a>
+        <a href="#list">목록</a>
+      </nav>
+    </header>
+
+    <main class="layout" data-view="home">
+      <form id="search" class="search-panel" role="search" aria-label="물건 검색">
+        <div class="search-field">
+          <span class="icon icon-search" aria-hidden="true"></span>
+          <input type="search" name="query" aria-label="물건 이름 또는 특징" placeholder="물건 이름 또는 특징으로 검색하세요.">
+        </div>
+        <button type="submit">검색</button>
+      </form>
+
+      <section id="register" class="registration" aria-label="물건 등록">
+        <details class="registration-panel" open>
+          <summary><span class="icon icon-alert" aria-hidden="true"></span>분실물 등록</summary>
+          <form id="lost-form" data-type="lost" novalidate>
+            <div class="fields">
+              <label for="lost-name">물건 이름 *</label>
+              <input id="lost-name" name="name" placeholder="예: 필통" required>
+              <label for="lost-feature">특징 (선택)</label>
+              <input id="lost-feature" name="feature" placeholder="예: 검은색 지퍼형">
+              <label for="lost-place">분실 장소 *</label>
+              <input id="lost-place" name="place" placeholder="예: 2층 복도" required>
+            </div>
+            <button type="submit">분실물 등록</button>
+            <p class="feedback" role="status"></p>
+          </form>
+        </details>
+        <details class="registration-panel" open>
+          <summary><span class="icon icon-box" aria-hidden="true"></span>습득물 등록</summary>
+          <form id="found-form" data-type="found" novalidate>
+            <div class="fields">
+              <label for="found-name">물건 이름 *</label>
+              <input id="found-name" name="name" placeholder="예: 텀블러" required>
+              <label for="found-feature">특징 (선택)</label>
+              <input id="found-feature" name="feature" placeholder="예: 흰색 스테인리스">
+              <label for="found-place">발견 장소 *</label>
+              <input id="found-place" name="place" placeholder="예: 급식실" required>
+              <label for="found-storage">현재 보관 위치 *</label>
+              <input id="found-storage" name="storage" placeholder="예: 교무실" required>
+            </div>
+            <button type="submit">습득물 등록</button>
+            <p class="feedback" role="status"></p>
+          </form>
+        </details>
+      </section>
+
+      <section id="list" class="results-panel" aria-labelledby="list-title">
+        <h2 id="list-title" tabindex="-1">등록 목록 <span id="result-count" aria-live="polite"></span></h2>
+        <p id="empty-results" hidden>검색 결과가 없습니다.</p>
+        <ul id="items" class="item-list" aria-label="등록된 분실물과 습득물"></ul>
+      </section>
+
+      <template id="item-template">
+        <li class="item">
+          <div class="item-picture" aria-hidden="true"><span class="icon"></span></div>
+          <div class="item-content">
+            <div class="item-title"><span class="badge"></span><h3></h3></div>
+            <p class="item-feature"><span class="icon icon-tag" aria-hidden="true"></span><span></span></p>
+            <p class="item-place"><span class="icon icon-pin" aria-hidden="true"></span><span></span></p>
+            <p class="item-storage"><span class="icon icon-storage" aria-hidden="true"></span><span></span></p>
+          </div>
+        </li>
+      </template>
+    </main>
+  </div>
+</body>
+</html>
